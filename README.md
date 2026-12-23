@@ -11,6 +11,7 @@ Tienda de papeles murales, revestimientos y paneles, con visualizador de materia
 | `index.html` | Página de entrada, título, descripción e imagen para compartir |
 | `css/estilos.css` | Colores, tipografías, tamaños, espacios y versión para celular |
 | `js/catalogo.js` | Los 182 productos: código, nombre, categoría, tono y fotos |
+| `js/inventario.js` | Conexión con la planilla de inventario (precios, nombres y stock) |
 | `js/sitio.js` | Páginas, textos, carro, visualizador y formularios |
 | `img/` | Imágenes con nombres descriptivos |
 | `docs/` | Guía para publicar, guía de diseño, catálogo en planilla y pendientes |
@@ -28,6 +29,7 @@ Luego abrir `http://localhost:8000`.
 ## Guías
 
 - [Publicar en cPanel y conectar el dominio](docs/publicar-en-cpanel.md)
+- [Inventario en Google Sheets](docs/inventario.md)
 - [Guía de diseño](docs/guia-de-diseno.md)
 - [Mapa del sitio](docs/mapa-del-sitio.md)
 - [Pendientes antes de abrir la tienda](docs/pendientes.md)
