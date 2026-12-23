@@ -2,7 +2,7 @@
 // La web lee solo la pestaña WEB: código, nombre, precio y estado.
 // Pegar aquí el enlace de Archivo > Compartir > Publicar en la web > pestaña WEB > CSV.
 // Si queda vacío o la planilla no responde, la web usa el catálogo y los precios de respaldo.
-const INVENTARIO_URL='';
+const INVENTARIO_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSwWUP4rkuE3nJcJ5FIofunJe9Nd_2cNac-5YjF8c9vRNM9J5oJ4EackRWIkjiHJiWdcRRdWPHwzGmO/pub?gid=1307277414&single=true&output=csv';
 
 const Inventario={
   datos:{},
