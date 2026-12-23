@@ -1,0 +1,8 @@
+---
+# Publicación desde cPanel > Git Version Control > Deploy HEAD Commit.
+# Cambiar USUARIO por el usuario de cPanel (y public_html si el dominio usa otra carpeta).
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/USUARIO/public_html
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.html 404.html robots.txt .htaccess css js img $DEPLOYPATH/

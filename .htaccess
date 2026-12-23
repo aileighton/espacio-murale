@@ -1,0 +1,37 @@
+# Espacio Muralé: configuración para cPanel (Apache). GitHub Pages la ignora.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Siempre https (activar antes el certificado en cPanel: SSL/TLS Status > Run AutoSSL)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# No mostrar archivos internos del repositorio
+RewriteRule ^(\.git|docs/|README\.md|\.cpanel\.yml) - [R=404,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType image/svg+xml .svg
+AddCharset UTF-8 .html .css .js
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/jpeg "access plus 6 months"
+ExpiresByType image/svg+xml "access plus 6 months"
+ExpiresByType text/css "access plus 1 hour"
+ExpiresByType text/javascript "access plus 1 hour"
+ExpiresByType application/javascript "access plus 1 hour"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
