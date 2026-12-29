@@ -6,5 +6,6 @@
 - [ ] WhatsApp, dirección y horario del showroom.
 - [ ] Catálogo de paneles con sus fotos.
 - [ ] Política de privacidad, cambios y devoluciones.
-- [ ] Fotos definitivas en alta resolución.
+- [ ] Fotos de ambiente definitivas, en alta resolución y con licencia de uso.
+- [ ] Stock inicial de cada producto en la planilla de inventario.
 - [ ] Una dirección propia por producto, para aparecer en Google.

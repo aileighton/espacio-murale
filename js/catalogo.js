@@ -1,4 +1,4 @@
-// Catálogo de Espacio Muralé. Para cambiar un nombre o tono, editar aquí.
+// Catálogo de Espacio Muralé. Nombre y precio se cambian en la planilla de inventario; aquí, tono, aspecto y fotos.
 // Producto: [código, nombre, categoría, aspecto, tono, módulo en cm (0 = mural completo), foto, (paneles: m² por unidad, medida, material)]
 
 // Revestimientos

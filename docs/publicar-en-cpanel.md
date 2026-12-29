@@ -20,10 +20,12 @@ Antes de reemplazar algo, revisar si `public_html` ya tiene una web y respaldarl
 
 ### Opción B: conectado a GitHub
 
-1. En `.cpanel.yml`, cambiar `USUARIO` por el usuario de cPanel.
+1. En GitHub (no en el servidor), editar `.cpanel.yml`: cambiar `USUARIO` por el usuario de cPanel, y `public_html` si el dominio usa otra carpeta. Guardar el cambio en `main`. Si se edita en el servidor, cPanel bloquea la publicación.
 2. En cPanel: **Git Version Control > Create**, pegar la dirección del repositorio y usar una carpeta fuera de `public_html`, por ejemplo `repositorios/espacio-murale`.
 3. En **Manage > Pull or Deploy**: **Update from Remote** y luego **Deploy HEAD Commit**.
 4. Para cada cambio futuro, repetir el paso 3.
+
+El repositorio es público, así que cPanel lo clona con la dirección `https://github.com/aileighton/espacio-murale.git`, sin clave. Si pasa a ser privado, hay que agregar la llave SSH de cPanel en **Settings > Deploy keys** (solo lectura). Al publicar se copian los archivos nuevos, pero no se borran los que se eliminaron del repositorio.
 
 ## 3. Al abrir el sitio al público
 

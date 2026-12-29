@@ -1,11 +1,8 @@
 {
 const IMG={show:"img/showroom-maitencillo-render-espacio-murale.webp",mano:"img/muestras-madera-en-mano-espacio-murale.webp",logo:"img/logo-em-espacio-murale.svg"};
-// [código, nombre, categoría, aspecto, tono, módulo aproximado en cm (0 = mural completo), archivo]
 const M=[];
-// Revestimientos reales: [código, nombre, categoría, aspecto, tono, módulo aproximado en cm, archivo]
 
 
-// Paneles de referencia, tomados de fichas públicas de Easy (línea Klipen Intensity). [.., m² por panel, medida, material]
 
 M.push(...[...PM,...PN,...RV].map(([id,n,c,a,t,cm,f,pz,med,mat],i)=>({id,n,c,a,t,cm,pz,med,mat,i,f:'img/'+f,u:`url("img/${f}")`})));
 // Orden de vitrina: primero lo más cercano al look de la marca
@@ -24,7 +21,7 @@ amb=(k,m)=>`<div class="am"><img src="img/ambiente-${k}-muro-blanco-espacio-mura
 m2de=c=>c.w*c.h/1e4,nf=x=>x.toLocaleString('es-CL',{maximumFractionDigits:1});
 const inS=id=>S.sel.includes(id);
 const $p=n=>'$'+Math.round(n).toLocaleString('es-CL'),FO=`<div class="fo"><span>Espacio Muralé</span><span>Maitencillo</span></div>`;
-// Precios de EJEMPLO, para diseñar la compra. Reemplazar por los reales.
+// Precios de respaldo (de ejemplo): solo se usan si la planilla de inventario no responde.
 let INS=6990,DESP=5990,MUE=3990;
 const est=m=>Inventario.datos[m.id]?.estado||'Disponible',ago=m=>est(m)==='Agotado'||est(m)==='Oculto',vis=m=>est(m)!=='Oculto',av=m=>vis(m)?est(m)==='Disponible'?'':est(m):'No disponible';
 const aplicar=()=>{const d=Inventario.datos;for(const m of M)if(d[m.id]?.nombre)m.n=d[m.id].nombre;INS=d.INSTALACION?.precio||INS;MUE=d.MUESTRA?.precio||MUE;DESP=d.DESPACHO?.precio??DESP};
