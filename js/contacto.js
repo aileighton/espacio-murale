@@ -1,6 +1,6 @@
 // Envío del formulario de contacto. El programa que lo recibe está en docs/contacto-apps-script.js
 // Aquí va la dirección que entrega Apps Script en Implementar > Aplicación web (termina en /exec).
-const CONTACTO_URL='';
+const CONTACTO_URL='https://script.google.com/macros/s/AKfycbzcqlrMO_7WW6BjPpB9f_noH1Oyg-5NNi_2cFLJGqTzsksj92JEI3OA-LyoyAo_XqKo9g/exec';
 
 const Contacto={
   valido:v=>/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(v)||(/^[+\d\s().-]+$/.test(v)&&v.replace(/\D/g,'').length>=8),
