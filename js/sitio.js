@@ -136,7 +136,7 @@ if(!Contacto.valido(v('fc'))){$('fe').textContent='Escribe un correo o un teléf
 b.disabled=true;b.textContent='Enviando';$('fs').textContent='Estamos enviando tu consulta.';
 const fin=()=>{b.disabled=false;b.textContent='Enviar consulta';if($('fs'))$('fs').textContent=''};
 let foto='';if(fotoC)try{foto=await Contacto.foto(fotoC)}catch{fin();if($('fx'))$('fx').textContent='No pudimos leer la foto. Prueba con otra o quítala para enviar.';return}
-try{await Contacto.enviar({nombre:v('fn'),contacto:v('fc'),modo:S.modo,tipo:v('fp'),mensaje:v('fm'),web:v('fw'),foto,materiales:S.sel.map(id=>`${by(id).n} (${id})`).join('\n'),carro:lista()});
+try{await Contacto.enviar({nombre:v('fn'),contacto:v('fc'),modo:S.modo,tipo:v('fp'),mensaje:v('fm'),web:v('fw'),foto,materiales:!P?'':S.sel.map(id=>`${by(id).n} (${id})`).join('\n'),carro:lista()});
 S.sent=true;S.form={};fotoC=null;if(cur()==='contacto'){draw(1);$('ok').focus()}}
 catch(x){console.warn('Contacto:',x);fin();if($('fx'))$('fx').innerHTML='No pudimos enviar tu consulta. Lo que escribiste sigue aquí: inténtalo de nuevo o '+wa(HOLA+(v('fm')?' '+v('fm'):'')+(lista()?'\n\n'+lista():''),'wl','escríbenos por WhatsApp')+'.'}});
 let fotoC=null;document.addEventListener('change',e=>{if(e.target.id==='ff')fotoC=e.target.files[0]||null});
