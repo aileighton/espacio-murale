@@ -1,6 +1,6 @@
 # Espacio Muralé: sitio web
 
-Tienda de papeles murales, revestimientos y paneles, con visualizador de materiales. Es un sitio estático: no necesita instalación, base de datos ni compilación. Funciona en cualquier hosting, incluido cPanel.
+Catálogo con cotización (primera etapa, sin precios) de papeles murales, revestimientos y paneles, con visualizador de materiales. Es un sitio estático: no necesita instalación, base de datos ni compilación. Funciona en cualquier hosting, incluido cPanel.
 
 **Estado:** versión de revisión (diciembre de 2026). No aparece en buscadores.
 
@@ -11,6 +11,8 @@ Tienda de papeles murales, revestimientos y paneles, con visualizador de materia
 | `index.html` | Página de entrada, título, descripción e imagen para compartir |
 | `css/estilos.css` | Colores, tipografías, tamaños, espacios y versión para celular |
 | `js/catalogo.js` | Los 182 productos: código, nombre, categoría, tono y fotos |
+| `js/ajustes.js` | Mostrar u ocultar precios y número de WhatsApp |
+| `js/contacto.js` | Envío del formulario de contacto |
 | `js/inventario.js` | Conexión con la planilla de inventario (precios, nombres y stock) |
 | `js/sitio.js` | Páginas, textos, carro, visualizador y formularios |
 | `img/` | Imágenes con nombres descriptivos |

@@ -4,7 +4,7 @@ HTML, CSS y JavaScript sin framework, sin dependencias y sin compilación. Se ed
 
 ## Cómo funciona
 
-- Una sola página: `index.html` carga `catalogo.js`, `inventario.js` y `sitio.js`, en ese orden.
+- Una sola página: `index.html` carga `catalogo.js`, `ajustes.js`, `inventario.js`, `contacto.js` y `sitio.js`, en ese orden.
 - La dirección después de `#` define la página. En `js/sitio.js`, el objeto `V` tiene una función por página que devuelve su HTML, y `draw()` la dibuja. Las páginas válidas están en `T`.
 - El estado (filtros, medidas, carro, selección) vive en `S`. Carro y selección se guardan en `localStorage` con la clave `em-sel`.
 - `js/sitio.js` tiene líneas largas. Si se va a trabajar mucho en él, conviene pasarlo primero por un formateador como Prettier.
@@ -18,11 +18,17 @@ HTML, CSS y JavaScript sin framework, sin dependencias y sin compilación. Se ed
 | `b.id==='pay'` | Botón de pago |
 | `addEventListener('submit'` | Envío del formulario de contacto |
 
-## Lo que falta conectar
+## Etapa sin precios
+
+En `js/ajustes.js`, `precios:false` oculta precios, total y pago, y convierte el carro en una lista para cotizar por WhatsApp o correo. Con `precios:true` vuelven la tienda y los precios de la planilla. Antes de cambiarlo hay que tener los precios definitivos y el pago conectado.
+
+La pestaña WEB de la planilla es pública e incluye la columna de precio, aunque el sitio no la muestre.
+
+## Formulario, pago y stock
 
 **Pago.** El botón "Ir a pagar" solo muestra un aviso. Hace falta un servicio en el servidor (por ejemplo PHP en cPanel) que cree la orden en el medio de pago. El servidor debe recalcular el total desde la planilla: el precio que llega del navegador se puede alterar. Las claves del medio de pago van en el servidor, nunca en este repositorio.
 
-**Formulario de contacto.** Hoy muestra una confirmación de prueba y no envía nada. Falta el envío en el servidor, el control de spam, el aviso de error y cambiar el texto de confirmación en `contacto`.
+**Formulario de contacto.** Lo recibe un programa de Google Apps Script instalado en la planilla de inventario (copia en `docs/contacto-apps-script.js`). Guarda cada consulta en la pestaña CONSULTAS y la envía por correo. El correo de destino se cambia en Apps Script, en **Configuración del proyecto > CORREO_DESTINO**. La dirección del programa va en `CONTACTO_URL`, en `js/contacto.js`. Si se edita el programa, publicar con **Implementar > Administrar las implementaciones > Editar > Nueva versión**, para conservar la misma dirección.
 
 **Stock.** Una venta no descuenta stock sola. Al conectar el pago, registrar cada venta en la pestaña MOVIMIENTOS (por ejemplo con Google Apps Script).
 
