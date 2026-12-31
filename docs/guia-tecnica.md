@@ -43,3 +43,8 @@ La pestaña WEB de la planilla es pública e incluye la columna de precio, aunqu
 5. Mismo código en la pestaña INVENTARIO de la planilla. Ver [inventario](inventario.md).
 
 Para sacar un producto, ponerle "No" en **Mostrar en web**, en la planilla. No borrar su línea.
+
+## Paneles y burbuja de WhatsApp
+
+- `js/ajustes.js`, `paneles:false`: los paneles no aparecen en ninguna parte. Con `true` vuelven al catálogo, al visualizador y al inicio (ahí reemplazan a «Servicio completo»). Los textos de descripción en `index.html` se cambian a mano.
+- La burbuja de WhatsApp está en `index.html` (`#wsp`). El número sale de `js/ajustes.js` y el mensaje se arma en `js/sitio.js` según la página.
