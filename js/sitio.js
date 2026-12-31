@@ -135,11 +135,13 @@ if(b.id==='mn'){const o=$('nv').classList.toggle('on');b.setAttribute('aria-expa
 if(b.id==='ba'){S.on=!S.on;b.textContent=S.on?'Ver sin material':'Ver con material';b.setAttribute('aria-pressed',!S.on);warp()}
 if(b.id==='ej'){URL.revokeObjectURL(photo);photo=null;S.q=Q;draw()}
 if(b.id==='again'){S.sent=false;draw()}});
-document.addEventListener('input',e=>{const t=e.target,i=t.id;if(/^(cw|vw)$/.test(i))S.w=+t.value;if(/^(ch|vh)$/.test(i))S.h=+t.value;if(i==='vw'){$('wo').textContent=S.w;warp()}if(i==='vh'){$('ho').textContent=S.h;warp()}if(/^c[wh]$/.test(i)){t.removeAttribute('aria-invalid');$('cm').textContent=''}m2();if(/^f[pncm]$/.test(i))S.form[i]=t.value});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(/^(cw|vw)$/.test(i))S.w=+t.value;if(/^(ch|vh)$/.test(i))S.h=+t.value;if(i==='vw'){$('wo').textContent=S.w;warp()}if(i==='vh'){$('ho').textContent=S.h;warp()}if(/^c[wh]$/.test(i)){t.removeAttribute('aria-invalid');$('cm').textContent=''}if(i==='fc'){$('fe').textContent='';t.removeAttribute('aria-invalid')}m2();if(/^f[pncm]$/.test(i))S.form[i]=t.value});
 document.addEventListener('change',e=>{const g=e.target;if(g.name==='ins')S.ins=!!g.value;if(g.dataset.ci){S.cart[+g.dataset.ci].ins=g.checked;keep(`[data-ci="${g.dataset.ci}"]`)}if(e.target.id!=='up')return;const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{if(photo)URL.revokeObjectURL(photo);photo=u;S.q=[[20,15],[80,15],[80,75],[20,75]];S.on=true;draw();$('msg').textContent='Listo. Ahora lleva los cuatro puntos a las esquinas de tu muro.'};im.onerror=()=>{URL.revokeObjectURL(u);$('msg').textContent='No pudimos abrir esa imagen. Prueba con un JPG o PNG.'};im.src=u});
 document.addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value.trim(),b=$('fb');if(b.disabled)return;
 $('fe').textContent=$('fx').textContent='';$('fc').removeAttribute('aria-invalid');
-if(!Contacto.valido(v('fc'))){$('fe').textContent='Escribe un correo o un teléfono completo, para poder responderte.';$('fc').setAttribute('aria-invalid',true);$('fc').focus();return}
+b.disabled=true;b.textContent='Revisando';$('fs').textContent='Estamos revisando tus datos.';
+const mal=await Contacto.revisar(v('fc'));if(!$('fb'))return;
+if(mal){b.disabled=false;b.textContent='Enviar consulta';$('fs').textContent='';$('fe').textContent=mal.texto+' ';if(mal.sugerencia){const x=document.createElement('button');x.type='button';x.className='lnk';x.textContent='Usar '+mal.sugerencia;x.onclick=()=>{$('fc').value=S.form.fc=mal.sugerencia;$('fe').textContent='';$('fc').removeAttribute('aria-invalid');$('fc').focus()};$('fe').append(x)}$('fc').setAttribute('aria-invalid',true);$('fc').focus();return}
 b.disabled=true;b.textContent='Enviando';$('fs').textContent='Estamos enviando tu consulta.';
 const fin=()=>{b.disabled=false;b.textContent='Enviar consulta';if($('fs'))$('fs').textContent=''};
 let foto='';if(fotoC)try{foto=await Contacto.foto(fotoC)}catch{fin();if($('fx'))$('fx').textContent='No pudimos leer la foto. Prueba con otra o quítala para enviar.';return}
