@@ -141,6 +141,7 @@ details{border-top:1px solid var(--g3)}details:last-of-type{border-bottom:1px so
 .est{display:block;font-weight:500;font-size:14px;color:#8a1c0c;margin-top:4px}
 button.b:disabled{opacity:1;background:#e9e6de;border-color:#e9e6de;color:#55514a;cursor:not-allowed}
 .op small{display:block;font-size:14px;line-height:1.45;color:#55514a;margin-top:3px}
+.ck.nv{font-size:14px}.ck.nv input{border-radius:2px;flex:none;width:20px;height:20px}
 .op label+label{margin-top:16px}
 @media(max-width:700px){.cr .tx2{grid-template-columns:minmax(0,1fr)}}
 .wsp{position:fixed;left:calc(24px + env(safe-area-inset-left));bottom:calc(60px + env(safe-area-inset-bottom));z-index:8;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#542012;color:#f0eee2;box-shadow:0 0 0 1px #f0eee266,0 8px 24px #0004;transition:background-color .2s}

@@ -48,3 +48,7 @@ Para sacar un producto, ponerle "No" en **Mostrar en web**, en la planilla. No b
 
 - `js/ajustes.js`, `paneles:false`: los paneles no aparecen en ninguna parte. Con `true` vuelven al catálogo, al visualizador y al inicio (ahí reemplazan a «Servicio completo»). Los textos de descripción en `index.html` se cambian a mano.
 - La burbuja de WhatsApp está en `index.html` (`#wsp`). El número sale de `js/ajustes.js` y el mensaje se arma en `js/sitio.js` según la página.
+
+## Pestaña CORREOS
+
+El mismo programa del formulario mantiene la pestaña CORREOS de la planilla: una fila por correo, con cantidad de consultas y permiso para recibir novedades (casilla opcional del formulario). Para una campaña, usar solo las filas con «Acepta novedades: Sí» y «Estado: Activo». Es información personal: no publicarla en la web ni copiarla al repositorio.
